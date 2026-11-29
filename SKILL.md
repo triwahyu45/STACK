@@ -129,6 +129,20 @@ When an app has **no MCP server** (or you want **0 MCP token overhead**), use **
 
 ---
 
+## 13. Zero-Signup GitHub URL Hacks (Instant Codebase Study)
+
+Swap 1 word in any public `github.com/<owner>/<repo>` URL (zero cost, no login except `github.dev`):
+
+| Swap | Tool | Instant Output |
+| :--- | :--- | :--- |
+| `github.com` → **`gitreverse.com`** | **GitReverse** (~2.1k ⭐) | Reads README + tree → generates a single AI reconstruction prompt *(inferred, verify license before commercial use)* |
+| `github.com` → **`gitdiagram.com`** | **GitDiagram** (~19.2k ⭐) | Interactive architecture diagram of the entire repo without opening files |
+| `github.com` → **`gitingest.com`** | **Gitingest** (~16.2k ⭐) | Flattens a repo into one prompt-ready text digest (local CLI: `pip install gitingest`) |
+| `github.com` → **`deepwiki.com`** | **DeepWiki** | Auto-generated interactive wiki + Q&A for any public repo |
+| `github.com` → **`github.dev`** *(or press `.`)* | **GitHub Web Editor** | Instant VS Code in browser *(requires GitHub login)* |
+
+---
+
 ## Dead-Ends, Pitfalls & Verified Fixes
 
 - `[Blindly downloading multi-gigabyte models for simple tasks]` -> `[Runs out of disk and memory]` -> `[Use lightweight fast-path engines first: faster-whisper int8 for audio, Edge-TTS for voice, FFmpeg for screen recording]`.
