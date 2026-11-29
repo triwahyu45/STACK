@@ -1,6 +1,6 @@
 ---
 name: STACK
-description: Curated suite and integration workflows for the top open-source GitHub alternatives to costly SaaS apps, AI subscriptions, and Agent MCP connectors (Wan 2.1 for Higgsfield, GPT-SoVITS for ElevenLabs, ComfyUI+FLUX for Midjourney, Ollama for ChatGPT Plus, Cap for Loom, Cal.com for Calendly, Chatwoot for Intercom, AppFlowy for Notion, OpenProject for Asana, plus Playwright/Crawl4AI/PostHog/SearXNG/n8n MCP connectors).
+description: Curated suite and integration workflows for the top open-source GitHub alternatives to costly SaaS apps, AI subscriptions, Agent MCP connectors, and No-MCP CLI-Anything software harnesses (Wan 2.1, GPT-SoVITS, ComfyUI+FLUX, Ollama, Cap, Cal.com, Chatwoot, AppFlowy, OpenProject, Playwright/Crawl4AI/PostHog/SearXNG/n8n, plus HKUDS/CLI-Anything & CLI-Hub).
 ---
 
 # Open-Source Power Stack (Top 9 Free GitHub Alternatives)
@@ -120,7 +120,17 @@ Detailed configs & local setup recipes live in [`references/mcp-connectors.md`](
 
 ---
 
+## 12. No-MCP Software Control — `CLI-Anything` & `CLI-Hub` (`HKUDS/CLI-Anything`)
+
+When an app has **no MCP server** (or you want **0 MCP token overhead**), use **`CLI-Anything`** (Apache-2.0) to control desktop GUI software via agent-native Click CLIs (`--json`, stateful REPL, undo/redo, real backend execution).
+
+- **Pre-built harnesses**: `pip install cli-anything-hub` → `cli-hub install <app>` (`blender`, `freecad`, `gimp`, `inkscape`, `krita`, `audacity`, `kdenlive`, `shotcut`, `obs-studio`, `live2d`, `comfyui`, `libreoffice`, `drawio`, `obsidian`, `n8n`, `ollama`, etc.).
+- **Build custom harness**: Follow the 7-phase GUI-to-CLI SOP and golden rule (*Use the Real Software — Don't Reimplement It*) in [`references/cli-anything-harness.md`](references/cli-anything-harness.md).
+
+---
+
 ## Dead-Ends, Pitfalls & Verified Fixes
 
 - `[Blindly downloading multi-gigabyte models for simple tasks]` -> `[Runs out of disk and memory]` -> `[Use lightweight fast-path engines first: faster-whisper int8 for audio, Edge-TTS for voice, FFmpeg for screen recording]`.
 - `[Hardcoding SaaS webhook tokens in git files]` -> `[Security risk]` -> `[Store all API keys strictly in local gitignored environment config]`.
+- `[Running full PyTorch openbmb/VoxCPM2 (2B bfloat16 ~4 GB) on RTX 3050 4 GB Laptop]` -> `[Spills over 3 GB free VRAM into system RAM via PCIe paging (~2.3s/frame = ~24 min per 50s clip)]` -> `[Load on CPU first (load_denoiser=False, optimize=False), quantize base_lm.layers + residual_lm.layers in-memory to 4-bit NF4 via bitsandbytes (compute_dtype=bfloat16), keep AudioVAEV2 in float32, setup_cache(1, 2048, "cuda", bfloat16) -> 2.56 GB VRAM, 3-5 it/s on RTX 3050; or use k2-fsa/OmniVoice / Colab T4]`.
