@@ -11,8 +11,11 @@ Before building from scratch, check if a community harness already exists:
 ```bash
 pip install cli-anything-hub
 cli-hub search <app>
+cli-hub info <app>      # MANDATORY: inspect source repo & license first
 cli-hub install <app>
 ```
+
+> **Pre-Install Safety Rule**: Always run `cli-hub info <app>` and verify the source repository and license before executing `cli-hub install <app>` (especially for third-party community registry entries outside the main `HKUDS/CLI-Anything` monorepo).
 
 Notable pre-built targets matching a 3D / creator / robotics / dev workflow:
 - **3D & CAD**: `blender`, `freecad`, `3MF`, `cloudcompare`, `godot`, `renderdoc`
