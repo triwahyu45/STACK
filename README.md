@@ -32,7 +32,8 @@ git clone https://github.com/triwahyu45/STACK.git ~/.claude/skills/STACK
 
 ## Included Files
 
-- `SKILL.md` — 9-tool matrix, GitHub repo slugs, licenses, MCP connectors, & `CLI-Anything`
+- `SKILL.md` — Lean router, GitHub URL hacks, & non-negotiable rules
+- `references/oss-catalog.md` — 9 SaaS replacements, 4-AI generative suite, & RTX 3050 4 GB VRAM fixes
 - `references/tools-setup.md` — Local/Docker setup & integration recipes
 - `references/mcp-connectors.md` — 5 Agent MCP connectors + free local-first OSS alternatives
 - `references/cli-anything-harness.md` — `HKUDS/CLI-Anything` 7-phase GUI-to-CLI harness SOP & `CLI-Hub` workflow
