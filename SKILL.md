@@ -1,6 +1,6 @@
 ---
 name: STACK
-description: Curated suite and integration workflows for the top open-source GitHub alternatives to costly SaaS apps, AI subscriptions, Agent MCP connectors, and No-MCP CLI-Anything software harnesses (Wan 2.1, GPT-SoVITS, ComfyUI+FLUX, Ollama, Cap, Cal.com, Chatwoot, AppFlowy, OpenProject, Playwright/Crawl4AI/PostHog/SearXNG/n8n, plus HKUDS/CLI-Anything & CLI-Hub).
+description: Free open-source GitHub SaaS/AI replacements (Cap, Cal.diy, AppFlowy, Ollama, Wan 2.1, ComfyUI), free MCP connectors, HKUDS/CLI-Anything no-MCP harnesses, & GitHub URL hacks.
 ---
 
 # STACK — Open-Source Power Stack & No-MCP Harnesses
