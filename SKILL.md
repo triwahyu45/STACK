@@ -1,6 +1,8 @@
 ---
-name: STACK
-description: Free open-source GitHub SaaS/AI replacements (Cap, Cal.diy, AppFlowy, Ollama, Wan 2.1, ComfyUI), free MCP connectors, HKUDS/CLI-Anything no-MCP harnesses, & GitHub URL hacks.
+name: stack
+description: Free open-source GitHub SaaS/AI replacements, free local-first MCP connectors, web data-scraping stack, HKUDS/CLI-Anything no-MCP harnesses, and zero-signup GitHub URL hacks. Use when choosing free OSS alternatives, scraping tools, or CLI harnesses. Do NOT use for cloud GPU model version tracking (use nova).
+license: MIT
+compatibility: Cross-platform, Python 3.10+, Docker/CLI tools
 ---
 
 # STACK — Open-Source Power Stack & No-MCP Harnesses
@@ -13,7 +15,8 @@ Curated local-first hub for replacing paid SaaS/AI subscriptions, choosing free 
 
 | Need | Reference Sub-Module | Highlights |
 | :--- | :--- | :--- |
-| **9 SaaS Replacements + 4-AI Suite + RTX 3050 Fixes** | [`references/oss-catalog.md`](references/oss-catalog.md) | Cap (Loom), VoiceStudio/`k2-fsa/OmniVoice` (ElevenLabs), Cal.diy, Chatwoot, AppFlowy, OpenProject, OpenWhispr/`faster-whisper`, OpenSEO, Open-Generative-AI, Wan 2.1, GPT-SoVITS, ComfyUI+FLUX, Ollama, `earshot`, & 4-bit VoxCPM2 VRAM fix |
+| **9 SaaS Replacements + 4-AI Suite + RTX 3050 Fixes** | [`references/oss-catalog.md`](references/oss-catalog.md) | Cap (Loom), VoiceStudio/`k2-fsa/OmniVoice`, Cal.diy, Chatwoot, AppFlowy, OpenProject, OpenWhispr/`faster-whisper`, OpenSEO, Ollama, `earshot`, & 4-bit VRAM fixes *(see `nova` for latest cloud GPU model versions like Wan 2.2)* |
+| **Free Local Web Data & Scraping Stack** | [`references/data-scraping.md`](references/data-scraping.md) | `httpx` + `trafilatura`, headless Playwright, Crawl4AI, `yt-dlp`, & `gh api` with rate-limit hygiene |
 | **Local / Docker Tool Setup** | [`references/tools-setup.md`](references/tools-setup.md) | Self-hosting & local integration recipes |
 | **5 Agent MCP Connectors (Free Local-First)** | [`references/mcp-connectors.md`](references/mcp-connectors.md) | Playwright MCP (free local), Crawl4AI (vs Firecrawl), Umami (vs PostHog), SearXNG (vs Perplexity), n8n/Activepieces (vs Composio) |
 | **No-MCP Software Control (`CLI-Anything` / `CLI-Hub`)** | [`references/cli-anything-harness.md`](references/cli-anything-harness.md) | `pip install cli-anything-hub` -> `cli-hub install <app>` (`blender`, `freecad`, `gimp`, `inkscape`, `audacity`, `obs-studio`, `comfyui`, etc.) + 7-phase GUI-to-CLI SOP (*Use the Real Software — Don't Reimplement It*) |
@@ -38,3 +41,11 @@ Swap 1 word in any public `github.com/<owner>/<repo>` URL (zero cost, no login e
 
 1. **Lightweight Fast-Path First**: Prefer `faster-whisper int8`, Edge-TTS, FFmpeg, and local CLIs before pulling multi-GB models or heavy MCPs.
 2. **Pre-Install Security Gate**: Run `cli-hub info <app>` and inspect repos/licenses before installing any third-party package; never hardcode API keys or webhook tokens in git files.
+
+---
+
+## Mandatory Self-Audit Gate
+
+Before recommending or enabling any OSS tool, MCP connector, or `CLI-Anything` harness:
+1. Verify repository license, active maintenance, and local hardware fit (VRAM/OS) — run `cli-hub info <app>` and SkillSpector before installing.
+2. Confirm zero hardcoded credentials/tokens and test the actual CLI/endpoint locally before reporting ready.
