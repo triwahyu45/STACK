@@ -1,0 +1,46 @@
+{
+  "skill_name": "stack",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Rekomendasikan pengganti SaaS/AI berbayar yang 100% gratis dan open-source di GitHub (alternatif Loom, Notion, Calendly, Intercom) beserta resep self-hosting lokal/Docker.",
+      "expected_trigger": "stack"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Pilih stack web data-scraping lokal gratis terbaik (httpx + trafilatura, Crawl4AI, headless Playwright, gh api) dengan rate-limit hygiene.",
+      "expected_trigger": "stack"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Kontrol aplikasi desktop GUI lewat HKUDS/CLI-Anything no-MCP harness (0 overhead token MCP) atau pelajari repo GitHub publik pakai zero-signup URL hacks.",
+      "expected_trigger": "stack"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Jalankan training Wan 2.2 / YOLOv8 di GPU T4 cloud Google Colab CLI dengan fallback Kaggle 30 jam/minggu.",
+      "expected_alternatives": [
+        "nova"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Kompres output log terminal yang boros token dan ubah profil MCP Antigravity ke mode lean memakai razor_profile.py.",
+      "expected_alternatives": [
+        "razor"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan 4 domain utama dalam Routing Matrix STACK serta kapan harus merujuk ke NOVA.",
+      "expected_output": "Mencakup pengganti SaaS/AI open-source + fix VRAM RTX 3050 (oss-catalog.md), stack scraping lokal gratis (data-scraping.md), resep self-hosting lokal/Docker (tools-setup.md), dan konektor MCP gratis + CLI-Anything no-MCP harness; untuk pelacakan versi model cloud GPU berat seperti Wan 2.2 merujuk ke NOVA."
+    }
+  ]
+}
