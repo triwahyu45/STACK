@@ -49,3 +49,7 @@ Swap 1 word in any public `github.com/<owner>/<repo>` URL (zero cost, no login e
 Before recommending or enabling any OSS tool, MCP connector, or `CLI-Anything` harness:
 1. Verify repository license, active maintenance, and local hardware fit (VRAM/OS) — run `cli-hub info <app>` and SkillSpector before installing.
 2. Confirm zero hardcoded credentials/tokens and test the actual CLI/endpoint locally before reporting ready.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill STACK --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
