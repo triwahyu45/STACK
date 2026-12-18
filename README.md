@@ -1,6 +1,6 @@
 # STACK — Free Open-Source GitHub Alternatives to Paid SaaS
 
-![STACK Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_stack.jpg)
+![STACK preview](social-preview.jpg)
 
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Curated integration workflows for top open-source GitHub replacements for expensive SaaS subscriptions (Cap, VoiceStudio, Cal.diy, Chatwoot, AppFlowy, OpenProject, OpenWhispr, OpenSEO, Open-Generative-AI).
 
