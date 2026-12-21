@@ -43,3 +43,7 @@ git clone https://github.com/triwahyu45/STACK.git ~/.claude/skills/STACK
 ## When to Trigger / Search Keywords
 
 `stack`, `open source alternative`, `stop bayar aplikasi`, `free saas alternative`, `cap`, `cal.diy`, `appflowy`, `openwhispr`, `openseo`, `mcp connectors`, `playwright mcp`, `firecrawl`, `crawl4ai`, `posthog`, `composio`, `searxng`, `cli-anything`, `cli-hub`, `no-mcp`, `gitreverse`, `gitdiagram`, `gitingest`, `deepwiki`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).

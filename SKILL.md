@@ -51,6 +51,8 @@ Before recommending or enabling any OSS tool, MCP connector, or `CLI-Anything` h
 2. Confirm zero hardcoded credentials/tokens and test the actual CLI/endpoint locally before reporting ready.
 - Compare local alternatives and their license files with [oss_picker.py](scripts/oss_picker.py): `python -B scripts/oss_picker.py --category analytics --permissive-only --json`.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
