@@ -106,3 +106,17 @@
   1. **`antigravity-recall` (`ag_recall.py`)**: SQLite FTS5 corpus memory over all local Antigravity chats (`0.33s` query latency, secret-scrubbed, 0 token context bloat).
   2. **`graphify`**: Local tree-sitter codebase knowledge graph (`graph.json`, 0 LLM build cost, up to ~71× fewer tokens on architecture queries).
   3. **`pilot` (`WORKSPACE_STATE.md`)**: Compact 15–30 line per-project handoff memory read at Turn 1.
+
+---
+
+## 7. Building New MCP Servers (`anthropics/skills/mcp-builder`, Apache-2.0)
+
+Core checklist when authoring a custom MCP server instead of wrapping an existing one:
+
+1. **SDK Version Discipline (TypeScript Recommended)**: Use **v2** (`@modelcontextprotocol/server`) for all new Node/TS servers; do **not** mix v1 (`@modelcontextprotocol/sdk`) imports in the same project. Use **Python FastMCP** only when Python libraries are essential.
+2. **Transport Choice**: Use **stdio** for local desktop tools and **stateless JSON Streamable HTTP** for remote servers (simpler to scale and debug than stateful SSE sessions).
+3. **Tool & Schema Design**:
+   - Name tools with consistent action prefixes (e.g., `github_list_repos`, `github_create_issue`).
+   - Validate inputs with **Zod** (TS) or **Pydantic** (Python) including constraints & examples, and define **`outputSchema` / `structuredContent`** when returning structured data.
+   - Return focused, paginated/filtered results (never dump giant raw blobs into context) and **actionable error messages** telling the agent exactly how to recover.
+4. **Black-Box Verification Script Pattern**: For local web/MCP E2E tests (`webapp-testing`), keep server startup encapsulated in a helper (`with_server.py`) and always wait for `networkidle` before inspecting dynamic DOMs.
