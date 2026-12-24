@@ -44,6 +44,20 @@ git clone https://github.com/triwahyu45/STACK.git ~/.claude/skills/STACK
 
 `stack`, `open source alternative`, `stop bayar aplikasi`, `free saas alternative`, `cap`, `cal.diy`, `appflowy`, `openwhispr`, `openseo`, `mcp connectors`, `playwright mcp`, `firecrawl`, `crawl4ai`, `posthog`, `composio`, `searxng`, `cli-anything`, `cli-hub`, `no-mcp`, `gitreverse`, `gitdiagram`, `gitingest`, `deepwiki`
 
-## Optional support
+## Optional Support (Global & Indonesia)
 
-ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+All ARSENAL skills are **100% free & open source (MIT License)**. If this skill saved you time or helped your project, any optional tip genuinely helps keep it maintained and free for everyone!
+
+| Platform | Best For | Payment Methods |
+| :--- | :--- | :--- |
+| **Direct QRIS** | **Indonesia · 0% Fee (Scan below)** | All m-Banking & E-Wallets (GoPay · DANA · OVO · ShopeePay) |
+| [**SociaBuzz TRIBE**](https://sociabuzz.com/triwahyu45/tribe) | **Global / International** | PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay |
+| [**Trakteer**](https://trakteer.id/triwahyu45) | **Indonesia** | QRIS · GoPay · DANA · OVO · Bank Transfer |
+| [**Saweria**](https://saweria.co/triwahyu45) | **Indonesia** | QRIS · GoPay · DANA · OVO · ShopeePay · Virtual Account |
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/docs/assets/qris-detronics.png" width="220" alt="Direct QRIS DETRONICS ID - ELECTRONICS NMID ID1026581652942" /><br />
+  <sub><b>DETRONICS ID - ELECTRONICS</b> · NMID: <code>ID1026581652942</code> · <a href="https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/docs/assets/qris-detronics.png">Download QRIS</a></sub>
+</p>
+
+More skills, live demos & audio: [**ARSENAL Launcher**](https://triwahyu45.github.io/ARSENAL/#support-hub) · [**GitHub Hub**](https://github.com/triwahyu45/ARSENAL)
