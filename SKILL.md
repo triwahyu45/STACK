@@ -12,6 +12,7 @@ Curated local-first hub for replacing paid SaaS/AI subscriptions, choosing free 
 ---
 
 ## Routing Matrix (Load Reference Only When Needed)
+- **Golden Starter**: [`templates/docker_local_ai_stack.yml`](templates/docker_local_ai_stack.yml) (profiled Compose starter for Ollama, Open-WebUI, SearXNG, n8n, Umami with `${VAR}` placeholders, memory limits, and healthchecks).
 
 | Need | Reference Sub-Module | Highlights |
 | :--- | :--- | :--- |
@@ -43,6 +44,18 @@ Swap 1 word in any public `github.com/<owner>/<repo>` URL (zero cost, no login e
 2. **Pre-Install Security Gate**: Run `cli-hub info <app>` and inspect repos/licenses before installing any third-party package; never hardcode API keys or webhook tokens in git files.
 
 ---
+
+## Top Pitfalls
+
+- **Pulling multi-GB models too early:** Start with lightweight local CLIs (`faster-whisper int8`, Edge-TTS, FFmpeg).
+- **Exposing Docker ports on `0.0.0.0`:** Bind local services strictly to `127.0.0.1` and use `${VAR}` env placeholders.
+- **Skipping pre-install audit:** Run `cli-hub info <app>` and check license/VRAM fit before installing.
+- **Hardcoded API keys in Compose/scripts:** Keep secrets exclusively in `.env` (gitignored).
+
+## Example Prompt → Output
+
+- *Prompt:* "Pick a permissive self-hosted analytics tool and give me a safe local Compose profile."
+- *Output:* `python -B scripts/oss_picker.py --category analytics --permissive-only --json` result + `docker compose --profile analytics up -d` using `templates/docker_local_ai_stack.yml`.
 
 ## Mandatory Self-Audit Gate
 
