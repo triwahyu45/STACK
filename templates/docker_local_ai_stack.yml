@@ -1,14 +1,31 @@
+# Local-first AI & agent stack starter (profiles keep idle RAM low).
+# Usage:
+#   Set the ${VAR} placeholders in your local environment before starting.
+#   docker compose --profile llm up -d
+#   docker compose --profile search --profile automation up -d
+# Security notes:
+#   - Bound strictly to 127.0.0.1 (never expose raw ports to 0.0.0.0).
+#   - Pin exact image tags before production; prefer non-root images where supported.
+
 services:
   ollama:
     image: ollama/ollama:latest
+    profiles: ["llm"]
     restart: unless-stopped
     ports:
       - "127.0.0.1:11434:11434"
     volumes:
       - ollama_data:/root/.ollama
+    mem_limit: ${OLLAMA_MEM_LIMIT:-4g}
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
+    profiles: ["llm"]
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:8080"
@@ -18,8 +35,60 @@ services:
     volumes:
       - webui_data:/app/backend/data
     depends_on:
-      - ollama
+      ollama:
+        condition: service_healthy
+    mem_limit: ${WEBUI_MEM_LIMIT:-2g}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  searxng:
+    image: searxng/searxng:latest
+    profiles: ["search"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - SEARXNG_SECRET=${SEARXNG_SECRET:?set in .env}
+    volumes:
+      - searxng_data:/etc/searxng
+    mem_limit: ${SEARXNG_MEM_LIMIT:-512m}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    profiles: ["automation"]
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?set in .env}
+      - N8N_SECURE_COOKIE=${N8N_SECURE_COOKIE:-true}
+      - GENERIC_TIMEZONE=${TZ:-UTC}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    mem_limit: ${N8N_MEM_LIMIT:-1g}
+
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-latest
+    profiles: ["analytics"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      - DATABASE_URL=${UMAMI_DATABASE_URL:?set in .env}
+      - APP_SECRET=${UMAMI_APP_SECRET:?set in .env}
+    mem_limit: ${UMAMI_MEM_LIMIT:-512m}
 
 volumes:
   ollama_data:
   webui_data:
+  searxng_data:
+  n8n_data:
