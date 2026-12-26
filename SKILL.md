@@ -16,7 +16,7 @@ Curated local-first hub for replacing paid SaaS/AI subscriptions, choosing free 
 | Need | Reference Sub-Module | Highlights |
 | :--- | :--- | :--- |
 | **9 SaaS Replacements + 4-AI Suite + RTX 3050 Fixes** | [`references/oss-catalog.md`](references/oss-catalog.md) | Cap (Loom), VoiceStudio/`k2-fsa/OmniVoice`, Cal.diy, Chatwoot, AppFlowy, OpenProject, OpenWhispr/`faster-whisper`, OpenSEO, Ollama, `earshot`, & 4-bit VRAM fixes *(see `nova` for latest cloud GPU model versions like Wan 2.2)* |
-| **Free Local Web Data & Scraping Stack** | [`references/data-scraping.md`](references/data-scraping.md) | `httpx` + `trafilatura`, headless Playwright, Crawl4AI, `yt-dlp`, & `gh api` with rate-limit hygiene |
+| **Free Local Web Data & Scraping Stack** | [`references/data-scraping.md`](references/data-scraping.md) | `httpx` + `trafilatura`, headless Playwright, Crawl4AI, `yt-dlp`, `gh api`, & `reverse-api-engineer` (authorized API client gen) with rate-limit/HAR hygiene |
 | **Local / Docker Tool Setup** | [`references/tools-setup.md`](references/tools-setup.md) | Self-hosting & local integration recipes |
 | **5 Agent MCP Connectors (Free Local-First)** | [`references/mcp-connectors.md`](references/mcp-connectors.md) | Playwright MCP (free local), Crawl4AI (vs Firecrawl), Umami (vs PostHog), SearXNG (vs Perplexity), n8n/Activepieces (vs Composio) |
 | **No-MCP Software Control (`CLI-Anything` / `CLI-Hub`)** | [`references/cli-anything-harness.md`](references/cli-anything-harness.md) | `pip install cli-anything-hub` -> `cli-hub install <app>` (`blender`, `freecad`, `gimp`, `inkscape`, `audacity`, `obs-studio`, `comfyui`, etc.) + 7-phase GUI-to-CLI SOP (*Use the Real Software — Don't Reimplement It*) |
