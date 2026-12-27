@@ -21,6 +21,7 @@ Curated local-first hub for replacing paid SaaS/AI subscriptions, choosing free 
 | **Local / Docker Tool Setup** | [`references/tools-setup.md`](references/tools-setup.md) | Self-hosting & local integration recipes |
 | **5 Agent MCP Connectors (Free Local-First)** | [`references/mcp-connectors.md`](references/mcp-connectors.md) | Playwright MCP (free local), Crawl4AI (vs Firecrawl), Umami (vs PostHog), SearXNG (vs Perplexity), n8n/Activepieces (vs Composio) |
 | **No-MCP Software Control (`CLI-Anything` / `CLI-Hub`)** | [`references/cli-anything-harness.md`](references/cli-anything-harness.md) | `pip install cli-anything-hub` -> `cli-hub install <app>` (`blender`, `freecad`, `gimp`, `inkscape`, `audacity`, `obs-studio`, `comfyui`, etc.) + 7-phase GUI-to-CLI SOP (*Use the Real Software — Don't Reimplement It*) |
+| **AI Coding Router (`LiteLLM`) & `n8n` AI Webhooks** | [`references/ai-router-and-automation.md`](references/ai-router-and-automation.md), [`templates/litellm_router_probe.py`](templates/litellm_router_probe.py) | Loopback proxy virtual keys (`os.environ/`), routing/fallbacks, latency/error probe, hardened `n8n` Lead-Inbox webhook (auth/truncation/HITL/queue mode), & clean packaging checklist |
 
 ---
 
