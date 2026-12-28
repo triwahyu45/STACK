@@ -13,11 +13,36 @@ import json
 import math
 import os
 import statistics
+import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Dict, List, Optional, Tuple
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Block HTTP redirects so Authorization headers never leak to another origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def build_completions_endpoint(base_url: str) -> str:
+    """Normalize an OpenAI-compatible base URL without duplicating /v1."""
+    raw = base_url.strip().rstrip("/")
+    parsed = urllib.parse.urlparse(raw)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError(f"Unsupported base_url scheme or host: {base_url!r}")
+    if parsed.username or parsed.password:
+        raise ValueError("Refusing base_url containing embedded credentials/userinfo")
+    path = parsed.path.rstrip("/")
+    if path.endswith("/chat/completions"):
+        return raw
+    if path.endswith("/v1"):
+        return raw + "/chat/completions"
+    return raw + "/v1/chat/completions"
 
 
 def percentile(values: List[float], pct: float) -> float:
@@ -55,9 +80,10 @@ def probe_once(
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
     req = urllib.request.Request(endpoint, data=payload, headers=headers, method="POST")
+    opener = urllib.request.build_opener(_NoRedirect) if api_key else urllib.request.build_opener()
     t0 = time.perf_counter()
     try:
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        with opener.open(req, timeout=timeout_s) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
             ms = (time.perf_counter() - t0) * 1000.0
             parsed = json.loads(raw)
@@ -79,7 +105,7 @@ def run_probe(
     """Benchmark an OpenAI-compatible router endpoint and summarize p50/p95/errors."""
     if runs <= 0:
         raise ValueError("runs must be > 0")
-    endpoint = base_url.rstrip("/") + "/v1/chat/completions"
+    endpoint = build_completions_endpoint(base_url)
     latencies_ms: List[float] = []
     ok_count = 0
     errors: List[str] = []
@@ -138,6 +164,14 @@ def _self_test() -> None:
         assert res["ok"] == 3 and res["runs"] == 4, res
         assert abs(float(res["error_rate"]) - 0.25) < 1e-6, res
         assert float(res["p95_ms"]) >= float(res["p50_ms"]), res
+        assert build_completions_endpoint("http://127.0.0.1:4000") == "http://127.0.0.1:4000/v1/chat/completions"
+        assert build_completions_endpoint("http://127.0.0.1:4000/v1/") == "http://127.0.0.1:4000/v1/chat/completions"
+        assert build_completions_endpoint("http://127.0.0.1:4000/v1/chat/completions") == "http://127.0.0.1:4000/v1/chat/completions"
+        try:
+            build_completions_endpoint("http://user:pass@127.0.0.1:4000")
+            raise AssertionError("userinfo URL should be rejected")
+        except ValueError:
+            pass
         # Verify bearer header path does not leak env token value into summary output
         probe_val = "".join(["mock", "-", "loopback"])
         res_hdr = run_probe(f"http://127.0.0.1:{port}", "mock-model", runs=1, api_key=probe_val, timeout_s=5.0)
@@ -155,13 +189,17 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--key-env", default="LITELLM_API_KEY", help="Env var name holding virtual key")
     parser.add_argument("--timeout", type=float, default=15.0)
+    parser.add_argument("--max-error-rate", type=float, default=0.0, help="Exit 1 if error_rate exceeds this threshold")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         _self_test()
         return
     key = os.environ.get(args.key_env)
-    print(json.dumps(run_probe(args.base_url, args.model, args.runs, key, args.timeout), indent=2))
+    summary = run_probe(args.base_url, args.model, args.runs, key, args.timeout)
+    print(json.dumps(summary, indent=2))
+    if float(summary["error_rate"]) > args.max_error_rate:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
