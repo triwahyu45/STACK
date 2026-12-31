@@ -8,19 +8,19 @@ Compact operational reference distilled from official primary docs (`LiteLLM` & 
 - **Why use a local proxy:** unify OpenAI-compatible coding clients behind one loopback gateway (`http://127.0.0.1:4000`) with routing, failover, spend caps, and zero raw provider keys exposed inside client tools.
 - **Security Hygiene (Mandatory):**
   - Bind strictly to **`127.0.0.1`** (never `0.0.0.0` on laptops/shared Wi-Fi).
-  - Reference provider keys via environment variables (`os.environ/<VAR>`) inside `config.yaml` and keep credentials strictly in gitignored `.env`.
+  - Reference **1 official API key per provider** via environment variables (`os.environ/<VAR>`) inside `config.yaml` (do not pool multiple keys for the same provider to bypass rate limits), and keep credentials strictly in gitignored `.env`.
   - Generate scoped **Virtual Keys** (`POST /key/generate` with `models` allowlist + `max_budget`) instead of sharing `LITELLM_MASTER_KEY` with agents or scripts.
 - **Minimal `config.yaml` Pattern:**
   ```yaml
   model_list:
     - model_name: coding-fast
       litellm_params:
-        model: openai/gpt-6-luna
+        model: openai/gpt-4o-mini
         api_key: os.environ/PROVIDER_A_KEY
         rpm: 30
     - model_name: coding-fast
       litellm_params:
-        model: openrouter/particle-ai/particle-1:free
+        model: openrouter/<provider>/<model>
         api_key: os.environ/OPENROUTER_API_KEY
   router_settings:
     routing_strategy: latency-based-routing  # simple-shuffle | least-busy | cost-based-routing
