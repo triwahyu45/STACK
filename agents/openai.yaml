@@ -1,0 +1,4 @@
+interface:
+  display_name: "STACK"
+  short_description: "Find local-first alternatives and compare upstream licenses."
+  brand_color: "#64748B"
